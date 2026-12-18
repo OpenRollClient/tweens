@@ -286,6 +286,8 @@ code { font-family: var(--mono); }
   font-size: 12.5px;
   letter-spacing: -0.01em;
   color: #dce9f7;
+  min-width: 0;
+  overflow-x: auto;
   white-space: nowrap;
 }
 .copy-btn {
@@ -1399,7 +1401,7 @@ code { font-family: var(--mono); }
   .hero-lede { margin-top: 17px; font-size: 14.5px; line-height: 1.64; }
   .install-row { display: flex; width: 100%; margin-top: 24px; }
   .install-cmd { flex: 1 1 auto; padding: 0 11px; gap: 7px; height: 44px; }
-  .install-cmd code { font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+  .install-cmd code { font-size: 11px; }
   .copy-btn { padding: 0 12px; }
   .copy-btn .copy-label { font-size: 9px; }
   .hero-actions { margin-top: 22px; gap: 9px; }

@@ -17,7 +17,7 @@ Choose 100, 1K, 10K or 100K independent animations. Each uses a real `animate()`
 ## Install
 
 ```sh
-npm install https://github.com/OpenRollClient/tweens/releases/download/v0.2.0/openrollclient-tweens-0.2.0.tgz
+bun add https://github.com/OpenRollClient/tweens/releases/download/v0.2.0/openrollclient-tweens-0.2.0.tgz
 ```
 
 ## Browser motion

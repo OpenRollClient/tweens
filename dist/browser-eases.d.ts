@@ -1,0 +1,38 @@
+export type EaseFunction = (t: number) => number;
+export type BackEaseFactory = (overshoot?: number) => EaseFunction;
+export type ElasticEaseFactory = (amplitude?: number, period?: number) => EaseFunction;
+export interface BrowserEases {
+    linear: EaseFunction;
+    inQuad: EaseFunction;
+    outQuad: EaseFunction;
+    inOutQuad: EaseFunction;
+    inCubic: EaseFunction;
+    outCubic: EaseFunction;
+    inOutCubic: EaseFunction;
+    inQuart: EaseFunction;
+    outQuart: EaseFunction;
+    inOutQuart: EaseFunction;
+    inQuint: EaseFunction;
+    outQuint: EaseFunction;
+    inOutQuint: EaseFunction;
+    inSine: EaseFunction;
+    outSine: EaseFunction;
+    inOutSine: EaseFunction;
+    inCirc: EaseFunction;
+    outCirc: EaseFunction;
+    inOutCirc: EaseFunction;
+    inExpo: EaseFunction;
+    outExpo: EaseFunction;
+    inOutExpo: EaseFunction;
+    inBounce: EaseFunction;
+    outBounce: EaseFunction;
+    inOutBounce: EaseFunction;
+    inBack: BackEaseFactory;
+    outBack: BackEaseFactory;
+    inOutBack: BackEaseFactory;
+    inElastic: ElasticEaseFactory;
+    outElastic: ElasticEaseFactory;
+    inOutElastic: ElasticEaseFactory;
+}
+export declare const eases: BrowserEases;
+export declare function resolveEase(ease?: string | ((t: number) => number)): (t: number) => number;

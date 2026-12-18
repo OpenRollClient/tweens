@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b12">
+  <title>Tweens — a motion engine for games and interfaces · OpenRollClient</title>
+  <meta name="description" content="Tweens is a tiny, deterministic motion engine for games and interfaces. Explore four live, copyable browser recipes built with @openrollclient/tweens.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./gallery.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to the live studio</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="OpenRollClient Tweens home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5L20 2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M20 9.25 29.3 14.6v10.8L20 30.75 10.7 25.4V14.6L20 9.25Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <path d="M13 24.5 20 12l7 12.5-7 4.1-7-4.1Z" fill="currentColor" opacity=".92"/>
+        <circle cx="33.2" cy="9.2" r="2.2" fill="#ffb14a"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">OpenRollClient</span>
+        <span class="brand-sub">Tweens <span aria-hidden="true">/</span> Browser motion</span>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="Primary">
+      <a href="#studio">Playground</a>
+      <a href="#examples">Examples</a>
+      <a class="topnav-source" href="https://github.com/OpenRollClient/tweens" target="_blank" rel="noopener noreferrer">
+        Source
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OpenRollClient / Motion engine</p>
+        <h1 class="wordmark" id="hero-title">Tweens</h1>
+        <p class="hero-tagline">A motion engine for <em>games</em> and <em>interfaces</em>.</p>
+        <p class="hero-lede">Timelines, pointer-following channels and frame-perfect eases in one zero-dependency ES module. Animate plain numeric objects, then paint the frame your way.</p>
+
+        <div class="install-row">
+          <div class="install-cmd">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="install-command">npm i OpenRollClient/tweens#v0.2.0</code>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="install-command" data-copy-label="Copy install command">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.25" y="5.25" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.75 5.25V3.7c0-.8-.65-1.45-1.45-1.45h-5.1c-.8 0-1.45.65-1.45 1.45v5.1c0 .8.65 1.45 1.45 1.45h1.55" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#studio">
+            Explore live examples
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/OpenRollClient/tweens" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.28 14.03c.36.07.5-.15.5-.35v-1.37c-2.02.44-2.45-.85-2.45-.85-.33-.84-.8-1.06-.8-1.06-.66-.45.05-.44.05-.44.73.05 1.11.74 1.11.74.65 1.11 1.7.79 2.11.6.07-.47.25-.79.46-.97-1.61-.18-3.3-.8-3.3-3.58 0-.79.28-1.43.74-1.94-.07-.18-.32-.92.07-1.91 0 0 .61-.2 2 .74a6.94 6.94 0 0 1 3.64 0c1.39-.94 2-.74 2-.74.39.99.14 1.73.07 1.91.46.51.74 1.15.74 1.94 0 2.79-1.7 3.4-3.31 3.58.26.23.49.67.49 1.34v1.99c0 .2.14.42.5.35A7.2 7.2 0 0 0 8 .8Z" fill="currentColor"/></svg>
+            Source on GitHub
+            <span class="ext" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <dl class="hero-stats" aria-label="Library facts">
+          <div><dt>Runtime deps</dt><dd>0</dd></div>
+          <div><dt>Live recipes</dt><dd>04</dd></div>
+          <div><dt>Frame loop</dt><dd>Shared</dd></div>
+          <div><dt>Browser gzip</dt><dd>4.9 KiB</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" id="hero-art">
+        <div class="art-frame">
+          <canvas id="sculpture" tabindex="0" role="img" aria-label="A luminous kinetic sculpture of overlapping twisted elliptical wire ribbons with orbiting pearl markers. Move your pointer across it, or use the arrow keys, to bend the ribbons. Press Escape to release."></canvas>
+          <div class="art-corner art-corner--tl" aria-hidden="true"></div>
+          <div class="art-corner art-corner--tr" aria-hidden="true"></div>
+          <div class="art-corner art-corner--bl" aria-hidden="true"></div>
+          <div class="art-corner art-corner--br" aria-hidden="true"></div>
+          <p class="art-meta art-meta--tl" aria-hidden="true">FIG. 01 <span>/</span> ORBITAL RIBBONS</p>
+          <p class="art-meta art-meta--tr" aria-hidden="true">TURQUOISE → LAVENDER → AMBER</p>
+          <p class="art-meta art-meta--bl" aria-hidden="true"><span class="live-dot"></span> LIVE CANVAS</p>
+          <p class="art-meta art-meta--br" aria-hidden="true">DRAG TO BEND THE ORBIT</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot eyebrow-dot--amber" aria-hidden="true"></span>The studio / Live recipes</p>
+          <h2 id="studio-title">Motion<br><span>playground</span></h2>
+        </div>
+        <div class="section-note">
+          <p>These examples run on <code>@openrollclient/tweens/browser</code> and show the code running in the preview. Switch, scrub, change the ease, then copy the source.</p>
+          <div class="api-chips" aria-label="Browser entry functions">
+            <code>createTimeline()</code>
+            <code>createAnimatable()</code>
+            <code>animate()</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-shell" id="examples">
+        <div class="demo-pane">
+          <div class="tabs" role="tablist" aria-label="Live examples">
+            <button class="tab is-active" id="tab-hex" type="button" role="tab" aria-selected="true" aria-controls="stage-panel" tabindex="0" data-demo="0">
+              <span class="tab-no">01</span>
+              <span class="tab-label">Relay token</span>
+              <span class="tab-kind">Timeline + glow</span>
+            </button>
+            <button class="tab" id="tab-tilt" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="1">
+              <span class="tab-no">02</span>
+              <span class="tab-label">Tilt pass</span>
+              <span class="tab-kind">Pointer channels</span>
+            </button>
+            <button class="tab" id="tab-wave" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="2">
+              <span class="tab-no">03</span>
+              <span class="tab-label">Quiet wave</span>
+              <span class="tab-kind">Staggered offsets</span>
+            </button>
+            <button class="tab" id="tab-rings" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="3">
+              <span class="tab-no">04</span>
+              <span class="tab-label">Impact rings</span>
+              <span class="tab-kind">Layered envelopes</span>
+            </button>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-panel" role="tabpanel" aria-labelledby="tab-hex" tabindex="0"></div>
+            <div class="stage-badge" aria-hidden="true"><span class="live-dot"></span><span id="stage-badge-text">RECIPE 01 / LIVE</span></div>
+          </div>
+
+          <div class="transport" aria-label="Timeline controls">
+            <div class="scrub-row">
+              <output class="timecode" id="timecode" for="scrubber" aria-live="off">00:00.00 <span>/ 00:00.00</span></output>
+              <label class="sr-only" for="scrubber">Scrub timeline</label>
+              <input class="scrubber" id="scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub timeline position in milliseconds">
+            </div>
+            <div class="control-row">
+              <div class="transport-buttons">
+                <button class="btn btn--small btn--primary" id="play-toggle" type="button" aria-pressed="false">
+                  <svg class="icon-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8 12 7l-9 5.2V1.8Z" fill="currentColor"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.8 1.8h3v10.4h-3zM8.2 1.8h3v10.4h-3z" fill="currentColor"/></svg>
+                  <span id="play-label">Play</span>
+                </button>
+                <button class="btn btn--small btn--ghost" id="replay-btn" type="button">
+                  <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M11.6 6.2A4.8 4.8 0 1 0 11.2 9.8M11.6 2.4v3.8H7.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                  Replay
+                </button>
+              </div>
+              <div class="field-group">
+                <label class="field">
+                  <span>Ease</span>
+                  <select id="ease-select" aria-label="Easing function">
+                    <option value="outCubic">outCubic</option>
+                    <option value="outQuint">outQuint</option>
+                    <option value="outBack">outBack</option>
+                    <option value="outElastic">outElastic</option>
+                    <option value="outBounce">outBounce</option>
+                    <option value="inOutSine">inOutSine</option>
+                    <option value="inOutCubic">inOutCubic</option>
+                    <option value="linear">linear</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Tempo</span>
+                  <select id="tempo-select" aria-label="Playback tempo">
+                    <option value="0.5">0.5×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.5">1.5×</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p class="transport-hint" id="demo-hint">A glowing hex token arcs between three waypoints while its ground shadow follows the lift.</p>
+          </div>
+        </div>
+
+        <aside class="code-pane" aria-labelledby="code-title">
+          <div class="code-head">
+            <div class="code-title-wrap">
+              <p class="code-kicker">Running source <span>/ function.toString()</span></p>
+              <h3 id="code-title">Relay token</h3>
+              <p class="code-file" id="code-file">examples/hex-token.js</p>
+            </div>
+            <button class="copy-btn copy-btn--code" type="button" id="copy-code" data-copy-label="Copy example source">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.25" y="5.25" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.75 5.25V3.7c0-.8-.65-1.45-1.45-1.45h-5.1c-.8 0-1.45.65-1.45 1.45v5.1c0 .8.65 1.45 1.45 1.45h1.55" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span class="copy-label">Copy JS</span>
+            </button>
+          </div>
+          <div class="code-scroll" tabindex="0" role="region" aria-label="Example JavaScript source">
+            <pre class="code-block"><code id="code-output"></code></pre>
+          </div>
+          <div class="code-foot">
+            <span class="code-foot-dot" aria-hidden="true"></span>
+            <p>This is the function currently driving the stage. Install the package, link <a href="./gallery.css">gallery.css</a> and add a div with id="stage-panel" to your page.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="studio-foot" aria-label="How the browser entry works">
+        <div class="foot-card">
+          <span class="foot-num">A</span>
+          <h3>Numeric objects in, pixels out.</h3>
+          <p>Every tween writes plain numbers onto your object. Render those values to SVG, canvas, CSS transforms or a game loop in one <code>onUpdate</code> callback.</p>
+        </div>
+        <div class="foot-card">
+          <span class="foot-num">B</span>
+          <h3>One shared frame loop.</h3>
+          <p>The browser entry batches active animations into a single requestAnimationFrame ticker and unsubscribes when everything settles or idles.</p>
+        </div>
+        <div class="foot-card">
+          <span class="foot-num">C</span>
+          <h3>Scrub it, pause it, own it.</h3>
+          <p>Timelines are deterministic and seekable. The slider above calls <code>.seek(ms)</code>; the play button uses <code>.play()</code>, <code>.pause()</code> and <code>.restart()</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5L20 2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M13 24.5 20 12l7 12.5-7 4.1-7-4.1Z" fill="currentColor" opacity=".92"/>
+      </svg>
+      <div>
+        <p class="footer-name">OpenRollClient <span>/</span> Tweens</p>
+        <p class="footer-note">Deterministic, renderer-independent motion for the web and games.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="#studio">Playground</a>
+      <a href="https://github.com/OpenRollClient/tweens" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.npmjs.com/package/@openrollclient/tweens" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://openrollclient.github.io/tweens/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+    </nav>
+    <p class="footer-fine">ES modules · Zero runtime dependencies · <span id="year">2026</span></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./gallery.js"></script>
+</body>
+</html>

@@ -1,6 +1,8 @@
 {
   "name": "@openrollclient/tweens",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "repository": "github:OpenRollClient/tweens",
+  "homepage": "https://openrollclient.github.io/tweens/",
   "description": "Deterministic, renderer-independent tween timelines, playback, and drives",
   "type": "module",
   "files": [
@@ -8,6 +10,10 @@
   ],
   "types": "./dist/index.d.ts",
   "exports": {
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
@@ -31,6 +37,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "repository": "github:OpenRollClient/tweens"
+  }
 }

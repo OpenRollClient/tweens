@@ -29,7 +29,7 @@
 
     <nav class="topnav" aria-label="Primary">
       <a href="#studio">Playground</a>
-      <a href="#examples">Examples</a>
+      <a href="#performance">Performance</a>
       <a class="topnav-source" href="https://github.com/OpenRollClient/tweens" target="_blank" rel="noopener noreferrer">
         Source
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
@@ -222,6 +222,32 @@
           <p>Timelines are deterministic and seekable. The slider above calls <code>.seek(ms)</code>; the play button uses <code>.play()</code>, <code>.pause()</code> and <code>.restart()</code>.</p>
         </div>
       </div>
+      <section id="performance" class="bench" aria-labelledby="bench-title">
+        <div class="bench-head">
+          <span class="foot-num">PERFORMANCE / PARTICLE FIELD</span>
+          <h2 id="bench-title">100 to 100,000 tweens</h2>
+          <p>Every star has its own tween. Pick a count to run all of them on a shared clock. Larger runs can slow your device.</p>
+          <div id="workload" role="group" aria-label="Start a particle run">
+            <button type="button" data-count="100">100</button>
+            <button type="button" data-count="1000">1K</button>
+            <button type="button" data-count="10000">10K</button>
+            <button type="button" data-count="100000">100K</button>
+            <button type="button" id="stop-test" disabled>Stop</button>
+          </div>
+        </div>
+        <div class="bench-results">
+          <output id="timing" aria-live="polite">Choose a workload to start.</output>
+          <p>12 warmup frames, then 120 measured frames. FPS includes drawing. Seek time covers updating the tweens. Draw time measures canvas work on the CPU, excluding GPU completion. Short samples may round to zero.</p>
+          <a href="benchmark.js">Benchmark source</a> · <a href="https://github.com/OpenRollClient/tweens/blob/main/ROADMAP.md">Roadmap</a>
+        </div>
+        <canvas width="1080" height="450" id="stars" aria-label="Spiral galaxy of independently tweened stars"></canvas>
+        <div class="results-scroll">
+          <table><caption>Latest completed runs on this device</caption>
+            <thead><tr><th>Tweens</th><th>FPS</th><th>Seek median</th><th>Seek P95</th><th>Draw median</th></tr></thead>
+            <tbody id="runs"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
   </main>
 

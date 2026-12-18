@@ -8,6 +8,12 @@
 
 Four switchable, copyable recipes run live in your browser: a glowing relay token, a pointer-tilting pass, a staggered bar wave, and impact rings. Every demo has a scrubber, play/pause/replay, ease and tempo controls, and the exact JavaScript driving it printed from `function.toString()` with its import line.
 
+## [Run the particle benchmark](https://openrollclient.github.io/tweens/#performance)
+
+Choose 100, 1K, 10K or 100K independent animations. Each uses a real `animate()` handle on a shared clock. The playground reports local frame rate, median and P95 seek time, and the CPU cost of drawing the field. Each run includes 12 warmup frames and 120 measured frames.
+
+[Timing code](benchmark.js) · [Canvas renderer](particles.js) · [Roadmap](ROADMAP.md)
+
 ## Install
 
 ```sh

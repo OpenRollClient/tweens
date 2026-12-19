@@ -1,5 +1,20 @@
 import { measureTweens } from './benchmark.js'
 
+import { createField } from './webgl.js'
+const renderer = document.querySelector('#renderer')
+const gpuCanvas = document.querySelector('#gl-stars')
+const save = document.querySelector('#export-runs')
+const history = []
+let gpu
+save.onclick = () => {
+  const data = { version: '0.2.0', warmupFrames: 12, runs: history }
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' }))
+  link.download = 'tweens-0.2.0-results.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+}
+
 const canvas = document.querySelector('#stars')
 const ctx = canvas.getContext('2d', { alpha: false })
 const { width, height } = canvas
@@ -42,19 +57,26 @@ function prepare(count) {
   built = Math.max(count, built)
 }
 
+const xy = new Float32Array(200000)
 function draw(stars) {
   prepare(stars.length)
-  rgba.set(backdrop)
+  for (let i = 0; i < stars.length; i++) {
+    const angle = (stars[i].phase * 8192) & 8191
+    const x = orbitX[i] * cos[angle] - orbitY[i] * sin[angle]
+    const y = orbitX[i] * sin[angle] + orbitY[i] * cos[angle]
+    const dx = width / 2 + 479 * x + 54 * y
+    const dy = height / 2 + 179 * y - 101 * x + depth[i]
+    xy[2 * i] = dx
+    xy[2 * i + 1] = dy
+  }
   const size = stars.length <= 100 ? 6 : stars.length <= 1000 ? 3 : 2
   const brightness = stars.length === 100000 ? 0.25 : 0.78
+  if (renderer.value === 'webgl') return gpu(xy, stars.length, size, brightness)
+  rgba.set(backdrop)
   for (let k = 0; k < 4; k++) {
     const [red, green, blue] = palette[k]
     for (let i = k; i < stars.length; i += 4) {
-      const angle = (stars[i].phase * 8192) & 8191
-      const x = orbitX[i] * cos[angle] - orbitY[i] * sin[angle]
-      const y = orbitX[i] * sin[angle] + orbitY[i] * cos[angle]
-      const dx = width / 2 + 479 * x + 54 * y
-      const dy = height / 2 + 179 * y - 101 * x + depth[i]
+      const dx = xy[2 * i], dy = xy[2 * i + 1]
       for (let row = 0; row < size; row++) {
         let offset = (((dy | 0) + row) * width + (dx | 0)) * 4
         for (let col = 0; col < size; col++, offset += 4) {
@@ -68,7 +90,24 @@ function draw(stars) {
   ctx.putImageData(pixels, 0, 0)
 }
 
-draw(Array.from({ length: 1000 }, (_, i) => ({phase: (i * 137 % 10000) / 10000})))
+const preview = Array.from({ length: 1000 }, (_, i) => ({phase: (i * 137 % 10000) / 10000}))
+function chooseRenderer() {
+  if (renderer.value === 'webgl' && !gpu) {
+    try { gpu = createField(gpuCanvas) } catch (error) {
+      renderer.value = 'canvas'
+      timing.textContent = 'WebGL 2 unavailable. Canvas 2D selected.'
+    }
+  }
+  canvas.hidden = renderer.value !== 'canvas'
+  gpuCanvas.hidden = renderer.value !== 'webgl'
+}
+renderer.onchange = () => {
+  timing.textContent = renderer.value === 'headless' ? 'Only tween updates will run.' : 'Preview · Pick a count to start.'
+  chooseRenderer()
+  if (renderer.value !== 'headless') draw(preview)
+}
+renderer.value = 'canvas'
+draw(preview)
 timing.textContent = 'Static preview · Choose a workload to start.'
 function metrics({frames, fps, median, p95, drawMs, ready}) {
   timing.textContent = ready !== undefined ? `Preparing ${ready.toLocaleString()} tweens…` :
@@ -80,18 +119,23 @@ for (const button of buttons) button.onclick = async () => {
   if (job) return
   const count = Number(button.dataset.count)
   timing.textContent = 'Preparing…'
+  renderer.disabled = true
+  const mode = renderer.value
   job = new AbortController()
   buttons.forEach(b => { b.disabled = true })
   button.classList.add('active')
   stop.disabled = false
   try {
-    const result = await measureTweens(count, job.signal, metrics, draw)
+    const result = await measureTweens(count, job.signal, metrics, mode === 'headless' ? undefined : draw)
     metrics(result)
-    const row = document.querySelector('#run-' + count) || runs.insertRow()
-    row.id = 'run-' + count
+    history.push({ renderer:mode, count, ...result })
+    if (history.length > 60) history.shift()
+    save.disabled = false
+    const row = document.querySelector('#run-' + mode + count) || runs.insertRow()
+    row.id = 'run-' + mode + count
     row.replaceChildren()
     const {fps, median, p95, drawMs} = result
-    for (const value of [count.toLocaleString(), fps.toFixed(1), ...[median,p95,drawMs].map(n => n.toFixed(3) + ' ms')]) {
+    for (const value of [renderer.selectedOptions[0].text, count.toLocaleString(), fps.toFixed(1), ...[median,p95,drawMs].map(n => n.toFixed(3) + ' ms')]) {
       row.insertCell().textContent = value
     }
   } catch (error) {
@@ -100,6 +144,7 @@ for (const button of buttons) button.onclick = async () => {
     buttons.forEach(b => { b.disabled = false })
     button.classList.remove('active')
     stop.disabled = true
+    renderer.disabled = false
     job = undefined
   }
 }

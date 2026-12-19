@@ -47,6 +47,8 @@ export async function measureTweens(count, signal, report, draw) {
 
   const drawFn = typeof draw === "function" ? draw : () => {};
   const reportFn = typeof report === "function" ? report : () => {};
+  const setupStart = now();
+  let setupMs = 0;
   const targets = new Array(count);
   const handles = new Array(count);
   const seekSamples = [];
@@ -95,6 +97,7 @@ export async function measureTweens(count, signal, report, draw) {
       }
     }
     throwIfAborted(signal);
+    setupMs = now() - setupStart;
     reportFn({ ready: count });
 
     const sampleStep = Math.max(1, Math.floor(count / 16));
@@ -104,9 +107,9 @@ export async function measureTweens(count, signal, report, draw) {
       sampleIndices.push(count - 1);
     }
 
-    const verifySamples = (elapsed) => {
-      for (let s = 0; s < sampleIndices.length; s += 1) {
-        const i = sampleIndices[s];
+    const verifySamples = (elapsed, all) => {
+      for (let s = 0; s < (all ? count : sampleIndices.length); s += 1) {
+        const i = all ? s : sampleIndices[s];
         const time = (elapsed + i * 137) % DURATION;
         const expected = time / DURATION;
         const phase = targets[i].phase;
@@ -178,7 +181,7 @@ export async function measureTweens(count, signal, report, draw) {
           drawFn(targets);
           const drawElapsed = now() - drawStart;
 
-          verifySamples(elapsed);
+          verifySamples(elapsed, measuredFrames === MEASURED_FRAMES - 1);
 
           if (++totalFrames > WARMUP_FRAMES) {
             seekSamples.push(seekElapsed);
@@ -230,5 +233,5 @@ export async function measureTweens(count, signal, report, draw) {
     }
   }
 
-  return summarize(measuredFrames);
+  return { ...summarize(measuredFrames), setupMs, intervalsMs: wallIntervals, seekMs: seekSamples, renderMs: drawMeasurements };
 }

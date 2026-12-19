@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b12">
   <title>Tweens — a motion engine for games and interfaces · OpenRollClient</title>
-  <meta name="description" content="Tweens is a tiny, deterministic motion engine for games and interfaces. Explore four live, copyable browser recipes built with @openrollclient/tweens.">
+  <meta name="description" content="Tweens is a tiny, deterministic motion engine for games and interfaces. Explore eight live, copyable browser recipes built with @openrollclient/tweens.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./gallery.css?v=7cbc90d">
+  <link rel="stylesheet" href="./gallery.css?v=motion8">
 </head>
 <body>
   <a class="skip-link" href="#studio">Skip to the live studio</a>
@@ -48,7 +48,7 @@
         <div class="install-row">
           <div class="install-cmd">
             <span class="prompt" aria-hidden="true">$</span>
-            <code id="install-command">bun add https://github.com/OpenRollClient/tweens/releases/download/v0.2.0/openrollclient-tweens-0.2.0.tgz</code>
+            <code id="install-command">bun add @openrollclient/tweens@0.2.0</code>
           </div>
           <button class="copy-btn" type="button" data-copy-target="install-command" data-copy-label="Copy install command">
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.25" y="5.25" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.75 5.25V3.7c0-.8-.65-1.45-1.45-1.45h-5.1c-.8 0-1.45.65-1.45 1.45v5.1c0 .8.65 1.45 1.45 1.45h1.55" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -70,7 +70,7 @@
 
         <dl class="hero-stats" aria-label="Library facts">
           <div><dt>Runtime deps</dt><dd>0</dd></div>
-          <div><dt>Live recipes</dt><dd>04</dd></div>
+          <div><dt>Live recipes</dt><dd>08</dd></div>
           <div><dt>Frame loop</dt><dd>Shared</dd></div>
           <div><dt>Browser gzip</dt><dd>4.9 KiB</dd></div>
         </dl>
@@ -129,6 +129,26 @@
               <span class="tab-no">04</span>
               <span class="tab-label">Impact rings</span>
               <span class="tab-kind">Layered envelopes</span>
+            </button>
+            <button class="tab" id="tab-path" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="4">
+              <span class="tab-no">05</span>
+              <span class="tab-label">Flight path</span>
+              <span class="tab-kind">Drag waypoint</span>
+            </button>
+            <button class="tab" id="tab-spring" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="5">
+              <span class="tab-no">06</span>
+              <span class="tab-label">Spring</span>
+              <span class="tab-kind">Retarget</span>
+            </button>
+            <button class="tab" id="tab-mixer" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="6">
+              <span class="tab-no">07</span>
+              <span class="tab-label">Track mixer</span>
+              <span class="tab-kind">Overlap</span>
+            </button>
+            <button class="tab" id="tab-focus" type="button" role="tab" aria-selected="false" aria-controls="stage-panel" tabindex="-1" data-demo="7">
+              <span class="tab-no">08</span>
+              <span class="tab-label">Focus pulse</span>
+              <span class="tab-kind">Reduced motion</span>
             </button>
           </div>
 
@@ -227,6 +247,10 @@
           <span class="foot-num">PERFORMANCE / PARTICLE FIELD</span>
           <h2 id="bench-title">100 to 100,000 tweens</h2>
           <p>Every star has its own tween. Pick a count to run all of them on a shared clock. Larger runs can slow your device.</p>
+          <div class="bench-actions">
+            <label>Renderer <select id="renderer"><option value="canvas">Canvas 2D</option><option value="webgl">WebGL 2</option><option value="headless">No drawing</option></select></label>
+            <button class="btn btn--small btn--ghost" id="export-runs" type="button" disabled>Save JSON</button>
+          </div>
           <div id="workload" role="group" aria-label="Start a particle run">
             <button type="button" data-count="100">100</button>
             <button type="button" data-count="1000">1K</button>
@@ -237,13 +261,14 @@
         </div>
         <div class="bench-results">
           <output id="timing" aria-live="polite">Choose a workload to start.</output>
-          <p>12 warmup frames, then 120 measured frames. FPS includes drawing. Seek time covers updating the tweens. Draw time measures canvas work on the CPU, excluding GPU completion. Short samples may round to zero.</p>
+          <p>12 warmup frames, then 120 measured frames. FPS measures frame callbacks including any drawing. Seek time covers updating the tweens. Draw time measures renderer work on the CPU, excluding GPU completion. Short samples may round to zero.</p>
           <a href="benchmark.js">Benchmark source</a> · <a href="https://github.com/OpenRollClient/tweens/blob/main/ROADMAP.md">Roadmap</a>
         </div>
         <canvas width="1080" height="450" id="stars" aria-label="Spiral galaxy of independently tweened stars"></canvas>
+        <canvas hidden width="1080" height="450" id="gl-stars" aria-label="Spiral galaxy rendered by WebGL"></canvas>
         <div class="results-scroll">
-          <table><caption>Latest completed runs on this device</caption>
-            <thead><tr><th>Tweens</th><th>FPS</th><th>Seek median</th><th>Seek P95</th><th>Draw median</th></tr></thead>
+          <table><caption>Latest results · Save JSON for the last 60 runs</caption>
+            <thead><tr><th>Renderer</th><th>Tweens</th><th>FPS</th><th>Seek median</th><th>Seek P95</th><th>Draw median</th></tr></thead>
             <tbody id="runs"></tbody>
           </table>
         </div>
@@ -273,6 +298,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./gallery.js?v=7cbc90d"></script>
+  <script type="module" src="./gallery.js?v=motion8"></script>
 </body>
 </html>

@@ -1,3 +1,7 @@
+import { setup as focusDemo } from './examples/focus.js'
+import { setup as mixerDemo } from './examples/mixer.js'
+import { setup as springDemo } from './examples/spring.js'
+import { setup as pathDemo } from './examples/path.js'
 import { setup as hexToken } from './examples/hex-token.js'
 import { setup as tiltCard } from './examples/tilt-card.js'
 import { setup as quietWave } from './examples/wave.js'
@@ -44,9 +48,45 @@ const DEMOS = [
     defaultEase: 'outCubic',
     hint: 'Three impacts layer expanding radius, fading alpha and thinning strokes. Click the field to strike your own ring.',
   },
+  {
+    id: 'path',
+    title: 'Flight path',
+    file: 'examples/path.js',
+    setup: pathDemo,
+    imports: "import { createTimeline } from '@openrollclient/tweens/browser'",
+    defaultEase: 'inOutCubic',
+    hint: 'Drag the control point to bend the flight path, then scrub the same route backwards.',
+  },
+  {
+    id: 'spring',
+    title: 'Spring',
+    file: 'examples/spring.js',
+    setup: springDemo,
+    imports: "import { createTimeline } from '@openrollclient/tweens/browser'",
+    defaultEase: 'outElastic',
+    hint: 'Move the target to redirect the spring while it is still in motion.',
+  },
+  {
+    id: 'mixer',
+    title: 'Track mixer',
+    file: 'examples/mixer.js',
+    setup: mixerDemo,
+    imports: "import { createTimeline } from '@openrollclient/tweens/browser'",
+    defaultEase: 'inOutSine',
+    hint: 'Change the overlap, then seek through the three tracks.',
+  },
+  {
+    id: 'focus',
+    title: 'Focus pulse',
+    file: 'examples/focus.js',
+    setup: focusDemo,
+    imports: "import { createTimeline } from '@openrollclient/tweens/browser'",
+    defaultEase: 'inOutSine',
+    hint: 'With reduced motion enabled, the indicator stays the same size. Press Play to see the light change.',
+  },
 ]
 
-const INVOCATION = "\n\nconst { timeline } = setup(document.querySelector('#stage-panel'), OPTIONS)\ntimeline.play()\n"
+const INVOCATION = "\n\nconst { timeline } = setup(document.querySelector('#stage-panel'), OPTIONS)\nif (!matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.play()\n"
 
 /* ────────────────────────────────────────────────────────────
    Elements & state

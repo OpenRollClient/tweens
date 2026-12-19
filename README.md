@@ -6,18 +6,18 @@
 
 ### [Open the interactive playground →](https://openrollclient.github.io/tweens/)
 
-Four switchable, copyable recipes run live in your browser: a glowing relay token, a pointer-tilting pass, a staggered bar wave, and impact rings. Every demo has a scrubber, play/pause/replay, ease and tempo controls, and the exact JavaScript driving it printed from `function.toString()` with its import line.
+Try eight live examples. Move a token, tilt a card, stagger a wave, trigger an impact, bend a flight path, retarget a spring, mix tracks or explore reduced motion. Scrub each timeline and copy the code behind the preview.
 
 ## [Run the particle benchmark](https://openrollclient.github.io/tweens/#performance)
 
-Choose 100, 1K, 10K or 100K independent animations. Each uses a real `animate()` handle on a shared clock. The playground reports local frame rate, median and P95 seek time, and the CPU cost of drawing the field. Each run includes 12 warmup frames and 120 measured frames.
+Choose 100, 1K, 10K or 100K independent animations. Each uses a real `animate()` handle on a shared clock. The playground reports local frame rate, median and P95 seek time, and the CPU cost of drawing the field. Switch between Canvas 2D, WebGL 2 and no drawing. Each run includes 12 warmup frames and 120 measured frames. Save JSON exports up to 60 runs with setup time, frame intervals and raw samples. Draw time measures CPU submission only.
 
-[Timing code](benchmark.js) · [Canvas renderer](particles.js) · [Roadmap](ROADMAP.md)
+[Timing code](benchmark.js) · [Particle field](particles.js) · [WebGL 2 renderer](webgl.js) · [Roadmap](ROADMAP.md)
 
 ## Install
 
 ```sh
-bun add https://github.com/OpenRollClient/tweens/releases/download/v0.2.0/openrollclient-tweens-0.2.0.tgz
+bun add @openrollclient/tweens@0.2.0
 ```
 
 ## Browser motion
@@ -141,12 +141,17 @@ Pass any built-in ease by name, a numeric factory string, or a custom `(t) => nu
 
 ### Live recipe source
 
-The playground imports four working modules and prints each `setup` function verbatim:
+The playground imports eight working modules and prints each `setup` function verbatim:
 
 - [`examples/hex-token.js`](examples/hex-token.js) — traveling hex token with a lifting ground shadow
 - [`examples/tilt-card.js`](examples/tilt-card.js) — pointer tilt built on `createAnimatable` and `createTimeline`
 - [`examples/wave.js`](examples/wave.js) — sixteen staggered bar channels
 - [`examples/rings.js`](examples/rings.js) — layered impact rings plus click-to-strike `animate()` pings
+
+- [Flight path](examples/path.js) — Drag the control point to bend the flight path, then scrub the same route backwards.
+- [Spring](examples/spring.js) — Move the target to redirect the spring while it is still in motion.
+- [Track mixer](examples/mixer.js) — Change the overlap, then seek through the three tracks.
+- [Focus pulse](examples/focus.js) — With reduced motion enabled, the indicator stays the same size. Press Play to see the light change.
 
 ## Headless sequences
 

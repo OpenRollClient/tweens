@@ -1,14 +1,14 @@
 # Tweens roadmap
 
-These are proposed milestones. The [playground](https://openrollclient.github.io/tweens/) shows what works today.
+The gallery includes all five examples below. Device profiling and further optimization remain open. The [playground](https://openrollclient.github.io/tweens/) shows what works today.
 
 ## 1. Measure motion at scale
 
 The particle field uses one manually clocked animation per star. Run 100, 1,000, 10,000 and 100,000 stars in a visible tab. Each run warms up for 12 frames, then collects 120 frames. It measures updating numeric values separately from submitting canvas draws.
 
 - Repeat each workload five times on a laptop and a lower-powered phone. Record browser, OS, display refresh rate and power mode with the median and slowest run.
-- Add a JSON export with the package version, setup time, frame intervals, median and P95 seek cost, and canvas submission cost. Include no persistent device identifiers.
-- Add a headless run with the same clock and a no-op renderer. Verify the final state of every channel against a deterministic fixture before accepting a speedup.
+- [x] Add a JSON export with the package version, setup time, frame intervals, median and P95 seek cost, and canvas submission cost. Include no persistent device identifiers.
+- [x] Add a headless run with the same clock and a no-op renderer. Verify the final state of every channel against a deterministic fixture before accepting a speedup.
 
 ## 2. Reduce cost where measurements show it matters
 

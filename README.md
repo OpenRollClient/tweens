@@ -212,3 +212,5 @@ console.log(opacity.scalar) // 0.5
 The package has no runtime dependencies. The example uses `@openrollclient/rng` for its random-stream and noise ports. Any implementation of `ITweenEnginePorts` can supply those capabilities. The optional second constructor argument supplies an event factory for hosts that batch or log events.
 
 Use `compilePass` from `@openrollclient/tweens/compile` to inspect the geometry of a sequence without running a clock or mounting a renderer.
+
+[Run the scheduler and memory checks](ROADMAP.md#reproduce-the-measurements)

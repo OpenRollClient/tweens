@@ -193,6 +193,7 @@ export async function measureTweens(count, signal, report, draw) {
               measuredFrames === MEASURED_FRAMES
             ) {
               reportFn(summarize(measuredFrames));
+              if (stopped) return;
             }
           }
 
@@ -231,6 +232,8 @@ export async function measureTweens(count, signal, report, draw) {
     for (let i = 0; i < count; i += 1) {
       if (handles[i]) handles[i].cancel();
     }
+    handles.length = 0;
+    targets.length = 0;
   }
 
   return { ...summarize(measuredFrames), setupMs, intervalsMs: wallIntervals, seekMs: seekSamples, renderMs: drawMeasurements };

@@ -10,7 +10,7 @@ Try eight live examples. Move a token, tilt a card, stagger a wave, trigger an i
 
 ## [Run the particle benchmark](https://openrollclient.github.io/tweens/#performance)
 
-Choose 100, 1K, 10K or 100K independent animations. Each uses a real `animate()` handle on a shared clock. The playground reports local frame rate, median and P95 seek time, and the CPU cost of drawing the field. Switch between Canvas 2D, WebGL 2 and no drawing. Each run includes 12 warmup frames and 120 measured frames. Save JSON exports up to 60 runs with setup time, frame intervals and raw samples. Draw time measures CPU submission only.
+Choose 100, 1K, 10K or 100K independent animations. Select **Run all sizes × 5** to rotate through all four sizes five times. Keep the tab visible and use **Save JSON** when finished. Stop cancels the current run and preserves completed samples. Each uses a real `animate()` handle on a shared clock. The playground reports local frame rate, median and P95 seek time, and the CPU cost of drawing the field. Switch between Canvas 2D, WebGL 2 and no drawing. Each run includes 12 warmup frames and 120 measured frames. Save JSON exports up to 60 runs with setup time, frame intervals and raw samples. Draw time measures CPU submission only.
 
 [Timing code](benchmark.js) · [Particle field](particles.js) · [WebGL 2 renderer](webgl.js) · [Roadmap](ROADMAP.md)
 

@@ -20,6 +20,7 @@ const ctx = canvas.getContext('2d', { alpha: false })
 const { width, height } = canvas
 const timing = document.querySelector('#timing')
 const buttons = [...document.querySelectorAll('[data-count]')]
+const suite = document.querySelector('#suite')
 const stop = document.querySelector('#stop-test')
 const runs = document.querySelector('#runs')
 let job
@@ -115,9 +116,12 @@ function metrics({frames, fps, median, p95, drawMs, ready}) {
 }
 stop.onclick = () => job?.abort()
 document.addEventListener('visibilitychange', () => { if (document.hidden) job?.abort() })
-for (const button of buttons) button.onclick = async () => {
+for (const button of [...buttons, suite]) button.onclick = async () => {
   if (job) return
-  const count = Number(button.dataset.count)
+  const counts = button === suite
+    ? Array.from({ length: 5 }, () => buttons.map(b => Number(b.dataset.count))).flat()
+    : [Number(button.dataset.count)]
+  suite.disabled = true
   timing.textContent = 'Preparing…'
   renderer.disabled = true
   const mode = renderer.value
@@ -126,23 +130,31 @@ for (const button of buttons) button.onclick = async () => {
   button.classList.add('active')
   stop.disabled = false
   try {
-    const result = await measureTweens(count, job.signal, metrics, mode === 'headless' ? undefined : draw)
-    metrics(result)
-    history.push({ renderer:mode, count, ...result })
-    if (history.length > 60) history.shift()
-    save.disabled = false
-    const row = document.querySelector('#run-' + mode + count) || runs.insertRow()
-    row.id = 'run-' + mode + count
-    row.replaceChildren()
-    const {fps, median, p95, drawMs} = result
-    for (const value of [renderer.selectedOptions[0].text, count.toLocaleString(), fps.toFixed(1), ...[median,p95,drawMs].map(n => n.toFixed(3) + ' ms')]) {
-      row.insertCell().textContent = value
+    for (const [index, count] of counts.entries()) {
+      const report = data => {
+        metrics(data)
+        if (button === suite) timing.textContent = 'Run ' + (index + 1) + '/20 · ' + count.toLocaleString() + ' tweens · ' + timing.textContent
+      }
+      const result = await measureTweens(count, job.signal, report, mode === 'headless' ? undefined : draw)
+      report(result)
+      history.push({ renderer:mode, count, ...result })
+      if (history.length > 60) history.shift()
+      save.disabled = false
+      const row = document.querySelector('#run-' + mode + count) || runs.insertRow()
+      row.id = 'run-' + mode + count
+      row.replaceChildren()
+      const {fps, median, p95, drawMs} = result
+      for (const value of [renderer.selectedOptions[0].text, count.toLocaleString(), fps.toFixed(1), ...[median,p95,drawMs].map(n => n.toFixed(3) + ' ms')]) {
+        row.insertCell().textContent = value
+      }
     }
+    if (button === suite) timing.textContent = '20 runs complete. Save JSON to keep every sample.'
   } catch (error) {
     timing.textContent = job.signal.aborted ? 'Stopped. Choose a workload to restart.' : 'Test failed. ' + error.message
   } finally {
     buttons.forEach(b => { b.disabled = false })
     button.classList.remove('active')
+    suite.disabled = false
     stop.disabled = true
     renderer.disabled = false
     job = undefined

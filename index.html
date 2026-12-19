@@ -246,9 +246,10 @@
         <div class="bench-head">
           <span class="foot-num">PERFORMANCE / PARTICLE FIELD</span>
           <h2 id="bench-title">100 to 100,000 tweens</h2>
-          <p>Every star has its own tween. Pick a count to run all of them on a shared clock. Larger runs can slow your device.</p>
+          <p>Every star has its own tween. Pick a count to run all of them on a shared clock. Run all sizes × 5 collects 20 samples. Keep this tab visible. Larger runs can slow your device.</p>
           <div class="bench-actions">
             <label>Renderer <select id="renderer"><option value="canvas">Canvas 2D</option><option value="webgl">WebGL 2</option><option value="headless">No drawing</option></select></label>
+            <button class="btn btn--small btn--ghost" id="suite" type="button">Run all sizes × 5</button>
             <button class="btn btn--small btn--ghost" id="export-runs" type="button" disabled>Save JSON</button>
           </div>
           <div id="workload" role="group" aria-label="Start a particle run">
@@ -298,6 +299,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./gallery.js?v=motion8"></script>
+  <script type="module" src="./gallery.js?v=series20"></script>
+  <script type="module" src="./particles.js?v=series20"></script>
 </body>
 </html>

@@ -795,5 +795,3 @@ mountDemo()
 // If the studio is already in view on load the observer fires immediately;
 // otherwise playback waits until the visitor scrolls to it.
 window.requestAnimationFrame(() => syncPlaybackToVisibility())
-
-import './particles.js'
